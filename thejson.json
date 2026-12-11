@@ -1,0 +1,41 @@
+{
+  "project": "Canais de Lucas",
+  "module": "audio_transmission_engine",
+  "version": "1.0.0",
+  "repository_target": "github_pages",
+  "webrtc_signaling": {
+    "peer_prefix": "canal-lucas",
+    "code_digits": 4,
+    "ice_servers": [
+      { "urls": "stun:stun.l.google.com:19302" },
+      { "urls": "stun:stun1.l.google.com:19302" },
+      { "urls": "stun:stun2.l.google.com:19302" },
+      { "urls": "stun:global.stun.twilio.com:3478" }
+    ]
+  },
+  "audio_capture": {
+    "default_constraints": {
+      "echoCancellation": true,
+      "noiseSuppression": true,
+      "autoGainControl": true,
+      "channelCount": 1,
+      "sampleRate": 48000
+    },
+    "raw_fallback_constraints": true,
+    "mute_during_program_pause": true,
+    "auto_mute_on_host_pause": true
+  },
+  "audio_routing": {
+    "use_web_audio_mixer": true,
+    "master_gain_normal": 1.0,
+    "master_gain_muted": 0.0,
+    "smooth_gain_time_constant_sec": 0.02,
+    "analyser_fft_size": 256,
+    "local_pc_monitor_default": false
+  },
+  "tv_playback": {
+    "auto_unmute_on_connect": true,
+    "show_unmute_button_if_blocked": true,
+    "unlock_audio_on_fullscreen": true
+  }
+}
